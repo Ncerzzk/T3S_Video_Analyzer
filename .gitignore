@@ -1,0 +1,32 @@
+# Local dependencies and Python caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# PyInstaller and Electron builds
+/build/
+/dist/
+/out/
+/worker-build*/
+/worker-dist*/
+/portable/
+/portable-v*/
+T3S-Point-Cutter-win64*.zip
+
+# Recording inputs and splitter outputs
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM][kK][vV]
+*.[mM]4[vV]
+*.[wW][eE][bB][mM]
+*_逐球/
+.pingpong-*/
+
+# Local logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

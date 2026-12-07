@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file:; object-src 'none'; base-uri 'none'">
+  <title>T3S 逐球剪辑</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>T3S 逐球剪辑</h1>
+      <button id="load" class="secondary">打开已有结果</button>
+    </header>
+
+    <section class="setup" aria-label="切分设置">
+      <div class="paths">
+        <div class="field">
+          <div><span class="label">素材</span><span id="source" class="path">选择开头能看到计分牌的 T3S 固定机位录屏</span></div>
+          <button id="source-pick">选择视频</button>
+        </div>
+        <div class="field">
+          <div><span class="label">输出位置</span><span id="output" class="path">源视频所在目录</span></div>
+          <button id="output-pick">更改位置</button>
+        </div>
+      </div>
+      <button id="run" class="primary" disabled>开始切分</button>
+      <p id="status" role="status" aria-live="polite">等待选择视频</p>
+    </section>
+
+    <section class="results" aria-label="切分结果">
+      <div class="result-header">
+        <div><h2>逐球列表</h2><p id="summary" hidden></p></div>
+        <div class="actions" id="result-actions" hidden>
+          <button id="report">打开网页</button>
+          <button id="folder">打开输出目录</button>
+        </div>
+      </div>
+      <div id="filters" class="filters" aria-label="筛选逐球列表" hidden>
+        <div class="filter-range">
+          <span>时长（秒）</span>
+          <input id="duration-min" type="number" min="0" step="any" placeholder="不限" aria-label="最短时长">
+          <span>至</span>
+          <input id="duration-max" type="number" min="0" step="any" placeholder="不限" aria-label="最长时长">
+        </div>
+        <div class="filter-range">
+          <span>板数</span>
+          <input id="hits-min" type="number" min="0" step="1" placeholder="不限" aria-label="最少板数">
+          <span>至</span>
+          <input id="hits-max" type="number" min="0" step="1" placeholder="不限" aria-label="最多板数">
+        </div>
+        <button id="clear" type="button">清除筛选</button>
+        <span id="matches" role="status"></span>
+      </div>
+      <div class="work-area">
+        <section class="video-panel" aria-label="片段预览">
+          <div class="screen">
+            <video id="player" controls preload="metadata" hidden></video>
+            <p id="player-empty">选择片段后在这里播放</p>
+          </div>
+          <div class="playback-info" id="playback-info" hidden>
+            <h3 id="current"></h3>
+            <p id="timing"></p>
+          </div>
+        </section>
+        <div class="list-panel">
+          <table id="result-list">
+            <thead><tr><th scope="col">回合</th><th scope="col">原片起点</th><th scope="col">时长</th><th scope="col" title="按音轨估算，发球计一板">板数</th><th scope="col">得分方</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="empty" id="list-empty">切分完成后，片段和时长会显示在这里。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
